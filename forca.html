@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adverbs of Frequency - Hangman Game</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom,#f1f5ff,#dbe4ff);
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#333;
+}
+
+.game-container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+img{
+    width:180px;
+    border-radius:20px;
+    border:6px solid #4dabf7;
+    margin-bottom:20px;
+}
+
+.word{
+    font-size:40px;
+    letter-spacing:12px;
+    margin:20px 0;
+    font-weight:bold;
+    color:#333;
+}
+
+.keyboard{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:10px;
+    margin-top:25px;
+}
+
+.key{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#339af0;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.key:hover{
+    background:#1971c2;
+}
+
+.key:disabled{
+    background:#adb5bd;
+    cursor:not-allowed;
+}
+
+#hangman{
+    font-size:26px;
+    line-height:1.4;
+    white-space:pre;
+    margin:20px;
+    color:#222;
+}
+
+#message{
+    font-size:24px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+#score{
+    font-size:24px;
+    margin-bottom:15px;
+    color:#222;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+<h1>🎧 Hangman Game</h1>
+
+<div id="score">⭐ Score: 0</div>
+
+<img id="pictogram" src="">
+
+<div id="hangman"></div>
+
+<div class="word" id="word"></div>
+
+<div id="message"></div>
+
+<div class="keyboard" id="keyboard"></div>
+
+</div>
+
+<script>
+
+const words = [
+
+{img:"img (1).png", word:"BRUSH TEETH"},
+{img:"img (2).png", word:"SLEEP"},
+{img:"img (3).png", word:"TAKE A SHOWER"},
+{img:"img (4).png", word:"EAT"},
+{img:"img (5).png", word:"BACKPACK"},
+{img:"img (6).png", word:"READ"},
+{img:"img (7).png", word:"PLAY SOCCER"},
+{img:"img (8).png", word:"RAISE HAND"},
+{img:"img (9).png", word:"WATCH TV"},
+{img:"img (10).png", word:"PAINT"},
+{img:"img (11).png", word:"RIDE A BIKE"},
+{img:"img (12).png", word:"STUDY"},
+{img:"img (13).png", word:"WASH HANDS"},
+{img:"img (14).png", word:"PRAY"},
+{img:"img (15).png", word:"TREE"},
+{img:"img (16).png", word:"HOUSE"},
+{img:"img (17).png", word:"BUS"},
+{img:"img (18).png", word:"SUNNY"},
+{img:"img (19).png", word:"LISTEN TO MUSIC"},
+{img:"img (20).png", word:"SHOPPING CART"},
+{img:"img (21).png", word:"CLOCK"},
+{img:"img (22).png", word:"SLEEP AT NIGHT"},
+{img:"img (23).png", word:"SWEEP"},
+{img:"img (24).png", word:"FAMILY"},
+{img:"img (25).png", word:"GIFT"}
+
+];
+
+let selectedWord = "";
+let guessedLetters = [];
+let mistakes = 0;
+let score = 0;
+
+const maxMistakes = 6;
+
+const hangmanStages = [
+
+`
+ +---+
+ |   |
+     |
+     |
+     |
+     |
+=========
+`,
+
+`
+ +---+
+ |   |
+ O   |
+     |
+     |
+     |
+=========
+`,
+
+`
+ +---+
+ |   |
+ O   |
+ |   |
+     |
+     |
+=========
+`,
+
+`
+ +---+
+ |   |
+ O   |
+/|   |
+     |
+     |
+=========
+`,
+
+`
+ +---+
+ |   |
+ O   |
+/|\\  |
+     |
+     |
+=========
+`,
+
+`
+ +---+
+ |   |
+ O   |
+/|\\  |
+/    |
+     |
+=========
+`,
+
+`
+ +---+
+ |   |
+ O   |
+/|\\  |
+/ \\  |
+     |
+=========
+`
+
+];
+
+function speak(text){
+
+    const speech =
+    new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+function randomWord(){
+
+    return words[Math.floor(Math.random()*words.length)];
+
+}
+
+function startGame(){
+
+    mistakes = 0;
+    guessedLetters = [];
+
+    const chosen = randomWord();
+
+    selectedWord = chosen.word;
+
+    document.getElementById("pictogram").src =
+    chosen.img;
+
+    document.getElementById("message").innerHTML = "";
+
+    updateWord();
+
+    updateHangman();
+
+    createKeyboard();
+
+    speak(selectedWord);
+
+}
+
+function updateWord(){
+
+    let display = "";
+
+    for(let letter of selectedWord){
+
+        if(letter === " "){
+
+            display += " / ";
+
+        }
+
+        else if(guessedLetters.includes(letter)){
+
+            display += letter + " ";
+
+        }
+
+        else{
+
+            display += "_ ";
+
+        }
+
+    }
+
+    document.getElementById("word").innerHTML =
+    display;
+
+    checkWin();
+
+}
+
+function createKeyboard(){
+
+    const keyboard =
+    document.getElementById("keyboard");
+
+    keyboard.innerHTML = "";
+
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    letters.split("").forEach(letter=>{
+
+        const button =
+        document.createElement("button");
+
+        button.className = "key";
+
+        button.innerHTML = letter;
+
+        button.onclick = ()=>guess(letter,button);
+
+        keyboard.appendChild(button);
+
+    });
+
+}
+
+function guess(letter,button){
+
+    button.disabled = true;
+
+    speak(letter);
+
+    if(selectedWord.includes(letter)){
+
+        guessedLetters.push(letter);
+
+        updateWord();
+
+    }
+
+    else{
+
+        mistakes++;
+
+        updateHangman();
+
+        if(mistakes >= maxMistakes){
+
+            loseGame();
+
+        }
+
+    }
+
+}
+
+function updateHangman(){
+
+    document.getElementById("hangman").innerHTML =
+    hangmanStages[mistakes];
+
+}
+
+function checkWin(){
+
+    let won = true;
+
+    for(let letter of selectedWord){
+
+        if(letter !== " " &&
+        !guessedLetters.includes(letter)){
+
+            won = false;
+
+        }
+
+    }
+
+    if(won){
+
+        score++;
+
+        document.getElementById("score").innerHTML =
+        "⭐ Score: " + score;
+
+        document.getElementById("message").innerHTML =
+        "🎉 Correct!";
+
+        speak("Correct! " + selectedWord);
+
+        setTimeout(startGame,2500);
+
+    }
+
+}
+
+function loseGame(){
+
+    document.getElementById("message").innerHTML =
+    "💀 Game Over!";
+
+    speak("Game Over");
+
+    setTimeout(startGame,3000);
+
+}
+
+startGame();
+
+</script>
+
+</body>
+</html>
