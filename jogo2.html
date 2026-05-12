@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adverbs of Frequency</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f3f6fb;
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+h1{
+    color:#333;
+    margin-bottom:25px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap:18px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.button-card{
+    background:white;
+    border-radius:20px;
+    padding:10px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 8px rgba(0,0,0,0.15);
+    border:5px solid;
+}
+
+.button-card:hover{
+    transform:scale(1.05);
+}
+
+.button-card img{
+    width:100%;
+    border-radius:15px;
+}
+
+.label{
+    margin-top:8px;
+    font-weight:bold;
+    font-size:17px;
+    color:#333;
+}
+
+.extra-button{
+    margin-top:35px;
+}
+
+.extra-button a{
+    text-decoration:none;
+    background:#333;
+    color:white;
+    padding:15px 30px;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Adverbs of Frequency</h1>
+
+<div class="grid">
+
+<div class="button-card" style="border-color:#ff6b6b"
+onclick="speak('Brush teeth')">
+<img src="img (1).png">
+<div class="label">Brush teeth</div>
+</div>
+
+<div class="button-card" style="border-color:#4dabf7"
+onclick="speak('Sleep')">
+<img src="img (2).png">
+<div class="label">Sleep</div>
+</div>
+
+<div class="button-card" style="border-color:#20c997"
+onclick="speak('Take a shower')">
+<img src="img (3).png">
+<div class="label">Take a shower</div>
+</div>
+
+<div class="button-card" style="border-color:#ffd43b"
+onclick="speak('Eat')">
+<img src="img (4).png">
+<div class="label">Eat</div>
+</div>
+
+<div class="button-card" style="border-color:#f06595"
+onclick="speak('Backpack')">
+<img src="img (5).png">
+<div class="label">Backpack</div>
+</div>
+
+<div class="button-card" style="border-color:#845ef7"
+onclick="speak('Read')">
+<img src="img (6).png">
+<div class="label">Read</div>
+</div>
+
+<div class="button-card" style="border-color:#51cf66"
+onclick="speak('Play soccer')">
+<img src="img (7).png">
+<div class="label">Play soccer</div>
+</div>
+
+<div class="button-card" style="border-color:#9775fa"
+onclick="speak('Raise hand')">
+<img src="img (8).png">
+<div class="label">Raise hand</div>
+</div>
+
+<div class="button-card" style="border-color:#339af0"
+onclick="speak('Watch TV')">
+<img src="img (9).png">
+<div class="label">Watch TV</div>
+</div>
+
+<div class="button-card" style="border-color:#ff922b"
+onclick="speak('Paint')">
+<img src="img (10).png">
+<div class="label">Paint</div>
+</div>
+
+<div class="button-card" style="border-color:#fab005"
+onclick="speak('Ride a bike')">
+<img src="img (11).png">
+<div class="label">Ride a bike</div>
+</div>
+
+<div class="button-card" style="border-color:#fa5252"
+onclick="speak('Study')">
+<img src="img (12).png">
+<div class="label">Study</div>
+</div>
+
+<div class="button-card" style="border-color:#15aabf"
+onclick="speak('Wash hands')">
+<img src="img (13).png">
+<div class="label">Wash hands</div>
+</div>
+
+<div class="button-card" style="border-color:#e64980"
+onclick="speak('Pray')">
+<img src="img (14).png">
+<div class="label">Pray</div>
+</div>
+
+<div class="button-card" style="border-color:#82c91e"
+onclick="speak('Tree')">
+<img src="img (15).png">
+<div class="label">Tree</div>
+</div>
+
+<div class="button-card" style="border-color:#12b886"
+onclick="speak('House')">
+<img src="img (16).png">
+<div class="label">House</div>
+</div>
+
+<div class="button-card" style="border-color:#228be6"
+onclick="speak('Bus')">
+<img src="img (17).png">
+<div class="label">Bus</div>
+</div>
+
+<div class="button-card" style="border-color:#fcc419"
+onclick="speak('Sunny')">
+<img src="img (18).png">
+<div class="label">Sunny</div>
+</div>
+
+<div class="button-card" style="border-color:#7950f2"
+onclick="speak('Listen to music')">
+<img src="img (19).png">
+<div class="label">Listen to music</div>
+</div>
+
+<div class="button-card" style="border-color:#f59f00"
+onclick="speak('Shopping cart')">
+<img src="img (20).png">
+<div class="label">Shopping cart</div>
+</div>
+
+<div class="button-card" style="border-color:#ff6b6b"
+onclick="speak('Clock')">
+<img src="img (21).png">
+<div class="label">Clock</div>
+</div>
+
+<div class="button-card" style="border-color:#364fc7"
+onclick="speak('Sleep at night')">
+<img src="img (22).png">
+<div class="label">Sleep at night</div>
+</div>
+
+<div class="button-card" style="border-color:#40c057"
+onclick="speak('Sweep')">
+<img src="img (23).png">
+<div class="label">Sweep</div>
+</div>
+
+<div class="button-card" style="border-color:#339af0"
+onclick="speak('Family')">
+<img src="img (24).png">
+<div class="label">Family</div>
+</div>
+
+<div class="button-card" style="border-color:#ae3ec9"
+onclick="speak('Gift')">
+<img src="img (25).png">
+<div class="label">Gift</div>
+</div>
+
+</div>
+
+<div class="extra-button">
+<a href="index.html">⬅ Back to Index</a>
+</div>
+
+<script>
+
+function speak(text){
+
+    const speech =
+    new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+</script>
+
+</body>
+</html>
